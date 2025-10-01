@@ -1,0 +1,40 @@
+{% extends "base.html"  %}
+{% block main_content %}
+
+<nav>
+    <section id="nav">
+        <p><a href ="{{ url_for("account_details") }}">Account</a></p>
+        <p><a href ="{{ url_for("logout") }}">Logout</a></p>
+        <p><a href ="{{ url_for("deposit") }}">Deposit</a></p>
+        <p><a href ="{{ url_for("withdraw") }}">Withdraw</a></p>
+        
+    </section>
+</nav>
+
+<p><b>Balance:</b> £{{balance["amount"]}}</p>
+
+<h2>Welcome {{ name["user_id"]}}</h2>
+
+<h1>Games On Offer</h1>
+<main>
+    <section id="roulette">
+        <h2><a href="{{ url_for("roulette")}}">Roulette</a></h2>
+        <p>Roulette is a classic game found in casinos worldwide where players place bets on where a ball will land on a spinning wheel divided into numbered slots. It's a thrilling game of chance where players can wager on specific numbers, colors, or groups of numbers to win big.</p>
+        <img src="{{ url_for("static",filename="roulette.jpeg") }}" alt="roulette wheel">
+    </section>
+
+    <section id="rps">
+        <h2><a href="{{url_for("rps")}}">Rock Paper Scissors</a></h2>
+        <p>Rock, paper, scissors is a simple childrens game where two people choose either rock, paper, or scissors, with each item beating one and losing to another. The winner is determined by the chosen items: rock crushes scissors, scissors cuts paper, and paper covers rock.</p>
+        <img src="{{ url_for("static",filename="rps.jpeg") }}" alt="rock paper scissors">
+    </section>
+    
+    <section id="dailylotto">
+        <h2><a href="{{url_for("dailylotto")}}">Free Daily Lotto</a></h2>
+        <p>Are u feeling lucky? Stop by and pick your lucky numbers for a chance to win upto £6 Million</p>
+        <img src="{{ url_for("static",filename="lotto.jpeg") }}" alt="lotto">
+    </section>
+
+</main>
+
+{% endblock %}

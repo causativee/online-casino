@@ -1,0 +1,64 @@
+{% extends "base.html"  %}
+{% block main_content %}
+
+<nav>
+    <section id="nav">
+        <p><a href ="{{ url_for("home")}}">Home</a></p>
+        <p><a href ="{{ url_for("account_details") }}">Account</a></p>
+        <p><a href ="{{ url_for("logout") }}">Logout</a></p>
+        <p><a href ="{{ url_for("deposit") }}">Deposit</a></p>
+        <p><a href ="{{ url_for("withdraw") }}">Withdraw</a></p>
+    </section>
+</nav>
+
+<form action="" method="post" novalidate>
+    {{ form.hidden_tag()}}
+    
+    {{ form.number1.label}}
+    {{ form.number1()}}
+    {% for error in form.number1.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.number2.label}}
+    {{ form.number2()}}
+    {% for error in form.number2.errors %}
+        {{ error }}
+    {% endfor %}
+    <br>
+    {{ form.number3.label}}
+    {{ form.number3()}}
+    {% for error in form.number3.errors %}
+        {{ error }}
+    {% endfor %}
+    <br>
+    {{ form.number4.label}}
+    {{ form.number4()}}
+    {% for error in form.number4.errors %}
+        {{ error }}
+    {% endfor %}
+    <br>
+    {{ form.number5.label}}
+    {{ form.number5()}}
+    {% for error in form.number5.errors %}
+        {{ error }}
+    {% endfor %}
+    <br>
+    {{ form.number6.label}}
+    {{ form.number6()}}
+    {% for error in form.number6.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.submit()}}
+
+</form>
+<br>
+{{message}}
+<br>
+
+<p>Current Balance:£{{currentBalance}}</p>
+
+{% endblock %}

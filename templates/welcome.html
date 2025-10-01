@@ -1,0 +1,39 @@
+{% extends "base.html"  %}
+{% block main_content %}
+
+    <header>
+        <h1>Welcome to <strong>Paradise Poker Palace</strong> </h1>
+        <p>If u want to end up in financial ruin and file for bankruptcy, then you have come to the right place. In this casino we will keep u trapped in the various addicting games we have on offer to ensure you <b>NEVER</b> beat the house.</b></p>
+    </header>
+    
+    <nav>
+        <section id="nav">
+            <p><a href ="{{ url_for("register") }}">Register</a></p>
+            <p><a href ="{{ url_for("login") }}">Login</a></p>
+        </section>
+    </nav>
+
+    <h1>Games On Offer</h1>
+
+    <main>
+        <section id="roulette">
+            <h2>Roulette</h2>
+            <p>Roulette is a classic game found in casinos worldwide where players place bets on where a ball will land on a spinning wheel divided into numbered slots. It's a thrilling game of chance where players can wager on specific numbers, colors, or groups of numbers to win big.</p>
+            <img src="{{ url_for("static",filename="roulette.jpeg") }}" alt="roulette wheel">
+        </section>
+    
+        <section id="rps">
+            <h2>Rock Paper Scissors</h2>
+            <p>Rock, paper, scissors is a simple childrens game where two people choose either rock, paper, or scissors, with each item beating one and losing to another. The winner is determined by the chosen items: rock crushes scissors, scissors cuts paper, and paper covers rock.</p>
+            <img src="{{ url_for("static",filename="rps.jpeg") }}" alt="rock paper scissors">
+        </section>
+        
+        <section id="dailylotto">
+            <h2>Free Daily Lotto</h2>
+            <p>Are u feeling lucky? Stop by and pick your lucky numbers for a chance to win upto £6 Million</p>
+            <img src="{{ url_for("static",filename="lotto.jpeg") }}" alt="lotto">
+        </section>
+    
+    </main>
+
+{% endblock %}

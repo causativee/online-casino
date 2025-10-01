@@ -1,0 +1,63 @@
+{% extends "base.html"  %}
+{% block main_content %}
+
+<nav>
+    <section id="nav">
+        <p><a href ="{{ url_for("home")}}">Home</a></p>
+        <p><a href ="{{ url_for("account_details") }}">Account</a></p>
+        <p><a href ="{{ url_for("logout") }}">Logout</a></p>
+        <p><a href ="{{ url_for("deposit") }}">Deposit</a></p>
+    </section>
+</nav>
+
+<form action="" method="post" novalidate>
+    {{ form.hidden_tag()}}
+    
+    {{ form.withdraw.label}}
+    {{ form.withdraw()}}
+    {% for error in form.withdraw.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.cardNum.label}}
+    {{ form.cardNum()}}
+    {% for error in form.cardNum.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.cardName.label}}
+    {{ form.cardName()}}
+    {% for error in form.cardName.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.expiryDate.label}}
+    {{ form.expiryDate()}}
+    {% for error in form.expiryDate.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.securityCode.label}}
+    {{ form.securityCode()}}
+    {% for error in form.securityCode.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.submit()}}
+
+</form>
+
+{{message}}
+
+<br>
+
+
+
+
+
+{% endblock %}

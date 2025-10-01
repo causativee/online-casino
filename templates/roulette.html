@@ -1,0 +1,55 @@
+{% extends "base.html"  %}
+{% block main_content %}
+
+<nav>
+    <section id="nav">
+        <p><a href ="{{ url_for("home")}}">Home</a></p>
+        <p><a href ="{{ url_for("account_details") }}">Account</a></p>
+        <p><a href ="{{ url_for("logout") }}">Logout</a></p>
+        <p><a href ="{{ url_for("deposit") }}">Deposit</a></p>
+        <p><a href ="{{ url_for("withdraw") }}">Withdraw</a></p>
+    </section>
+</nav>
+
+<form action="" method="post" novalidate>
+    {{ form.hidden_tag()}}
+    
+    {{ form.colour.label}}
+    {{ form.colour()}}
+    {% for error in form.colour.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.number.label}}
+    {{ form.number()}}
+    {% for error in form.number.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.evenOrOdd.label}}
+    {{ form.evenOrOdd()}}
+    {% for error in form.evenOrOdd.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.bet.label}}
+    {{ form.bet()}}
+    {% for error in form.bet.errors %}
+        {{ error }}
+    {% endfor %}
+
+    <br>
+    {{ form.submit()}}
+
+</form>
+<br>
+{{message}}
+
+<br>
+<p>Ball Landed on {{randomNumber}}</p>
+<p>Current Balance:£{{currentBalance}}</p>
+
+{% endblock %}
